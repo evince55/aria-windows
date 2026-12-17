@@ -1,0 +1,11 @@
+{
+  "$schema": "https://raw.githubusercontent.com/microsoft/vcpkg-tool/main/docs/vcpkg.schema.json",
+  "name": "aria-windows",
+  "version": "0.1.0",
+  "description": "Aria for Windows: a music player for music you already own",
+  "builtin-baseline": "e2ed80c4ecc681bdce3db921466e766f11af053a",
+  "dependencies": [
+    "miniaudio",
+    "catch2"
+  ]
+}

@@ -1,0 +1,14 @@
+# Build output (CMake presets build into build/<preset>)
+build/
+out/
+
+# Visual Studio and VS Code
+.vs/
+.vscode/
+*.user
+
+# Your machine-specific presets (Qt path, etc.); see README
+CMakeUserPresets.json
+
+# vcpkg manifest-mode installs, if made outside the build folder
+vcpkg_installed/

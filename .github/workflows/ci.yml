@@ -1,0 +1,71 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+# vcpkg is pinned by "builtin-baseline" in vcpkg.json. CI clones vcpkg fresh
+# so that commit is always present.
+
+jobs:
+  windows:
+    name: Windows (MSVC, ${{ matrix.preset }})
+    runs-on: windows-2022
+    strategy:
+      fail-fast: false
+      matrix:
+        preset: [windows-debug, windows-asan]
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}\..\vcpkg
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Set up vcpkg
+        shell: pwsh
+        run: |
+          git clone --quiet https://github.com/microsoft/vcpkg "$env:VCPKG_ROOT"
+          & "$env:VCPKG_ROOT\bootstrap-vcpkg.bat" -disableMetrics
+
+      - name: Set up the MSVC environment
+        uses: ilammy/msvc-dev-cmd@v1
+        with:
+          arch: x64
+
+      # The Qt app is built on Linux only for now: installing Qt on Windows CI
+      # takes longer than everything else combined.
+      - name: Configure
+        run: cmake --preset ${{ matrix.preset }} -DARIA_BUILD_APP=OFF
+
+      - name: Build
+        run: cmake --build --preset ${{ matrix.preset }}
+
+      - name: Test
+        run: ctest --preset ${{ matrix.preset }}
+
+  linux:
+    name: Linux (GCC, sanitizers, Qt app)
+    runs-on: ubuntu-24.04
+    env:
+      VCPKG_ROOT: ${{ github.workspace }}/../vcpkg
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Install Qt and Ninja
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y ninja-build qt6-base-dev qt6-declarative-dev libgl-dev
+
+      - name: Set up vcpkg
+        run: |
+          git clone --quiet https://github.com/microsoft/vcpkg "$VCPKG_ROOT"
+          "$VCPKG_ROOT/bootstrap-vcpkg.sh" -disableMetrics
+
+      - name: Configure
+        run: cmake --preset linux
+
+      - name: Build
+        run: cmake --build --preset linux
+
+      - name: Test
+        run: ctest --preset linux

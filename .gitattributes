@@ -1,0 +1,4 @@
+# Normalise line endings in the repository. Git for Windows checks files out
+# with CRLF or LF according to your core.autocrlf setting.
+* text=auto
+*.png binary

@@ -1,0 +1,15 @@
+# Formatting rules. Visual Studio picks this file up automatically
+# (Tools > Options > Text Editor > C/C++ > Code Style > Formatting).
+BasedOnStyle: Google
+IndentWidth: 4
+ColumnLimit: 110
+AccessModifierOffset: -4
+AllowShortFunctionsOnASingleLine: Inline
+AllowShortIfStatementsOnASingleLine: Never
+AllowShortLambdasOnASingleLine: Inline
+DerivePointerAlignment: false
+PointerAlignment: Left
+IncludeBlocks: Preserve
+# Qt macros that end without a semicolon; without this, clang-format
+# indents everything after them.
+StatementMacros: [Q_OBJECT, Q_GADGET, QML_ELEMENT, QML_SINGLETON, QML_UNCREATABLE, Q_PROPERTY]
